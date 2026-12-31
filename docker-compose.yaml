@@ -2,6 +2,11 @@
 # - DKNR_USERNAME
 # - DKNR_PASSWORD
 # - DKNR_SECRET
+# Optional MQTT broker settings, when set they win over the "Configurer" page:
+# - DKNR_MQTT_HOST
+# - DKNR_MQTT_PORT
+# - DKNR_MQTT_USERNAME
+# - DKNR_MQTT_PASSWORD
 #
 name: DKNRNuki
 
@@ -20,6 +25,10 @@ services:
       DKNR_USERNAME: ${DKNR_USERNAME}
       DKNR_PASSWORD: ${DKNR_PASSWORD}
       DKNR_SECRET: ${DKNR_SECRET}
+      DKNR_MQTT_HOST: ${DKNR_MQTT_HOST:-}
+      DKNR_MQTT_PORT: ${DKNR_MQTT_PORT:-}
+      DKNR_MQTT_USERNAME: ${DKNR_MQTT_USERNAME:-}
+      DKNR_MQTT_PASSWORD: ${DKNR_MQTT_PASSWORD:-}
     ports:
       - 1880:1880
     volumes:
